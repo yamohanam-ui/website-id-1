@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FF7BAC">
+<title>Tito Romadhoni | Looply Pass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{
+  --cream:#FFF6F9;
+  --white:#FFFFFF;
+  --pink:#FF7BAC;
+  --pink-deep:#E84A8A;
+  --pink-mid:#FFA3C4;
+  --pink-soft:#FFD6E5;
+  --pink-pale:#FFEAF2;
+  --blush:#FFC2D8;
+  --berry:#5A223B;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding:32px 18px;
+  color:var(--berry);
+  background-color:#FFEAF2;
+  background-image:
+    linear-gradient(90deg, rgba(255,155,193,.22) 50%, transparent 50%),
+    linear-gradient(rgba(255,155,193,.22) 50%, transparent 50%);
+  background-size:44px 44px;
+  font-family:Nunito,Arial,sans-serif;
+  font-size:16px;
+  font-weight:700;
+  overflow-x:hidden;
+  position:relative;
+}
+
+#sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.spark{
+  position:absolute;
+  top:-30px;
+  user-select:none;
+  opacity:.7;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  to{transform:translateY(110vh) translateX(45px) rotate(25deg)}
+}
+
+/* Kartu Tiket / Passport Horizontal */
+.pass{
+  position:relative;
+  z-index:1;
+  width:min(840px,100%);
+  background:var(--cream);
+  border:4px solid var(--berry);
+  border-radius:30px;
+  box-shadow:12px 12px 0 var(--pink-deep);
+  overflow:hidden;
+  animation:popIn .7s cubic-bezier(.2,1.35,.4,1) both;
+}
+@keyframes popIn{
+  from{opacity:0;transform:translateY(28px) scale(.96)}
+}
+
+/* Bilah atas ala jendela studio pink */
+.pass-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 22px;
+  background:var(--pink);
+  border-bottom:4px solid var(--berry);
+  color:#fff;
+}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{
+  display:block;
+  width:13px;height:13px;
+  border-radius:50%;
+  border:2.5px solid var(--berry);
+  background:var(--cream);
+}
+.dots i:nth-child(2){background:var(--pink-soft)}
+.dots i:nth-child(3){background:var(--blush)}
+.brand{
+  font:700 18px Fredoka,sans-serif;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  text-shadow:0 1.5px 0 var(--berry);
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:4px 14px;
+  border-radius:999px;
+  background:var(--cream);
+  color:var(--berry);
+  border:3px solid var(--berry);
+  font:700 13px Fredoka,sans-serif;
+}
+.status-pill::before{
+  content:"";
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--pink-deep);
+  box-shadow:0 0 0 3px var(--pink-soft);
+}
+
+/* Isi 2 kolom kiri-kanan dengan garis sobekan tiket */
+.pass-body{
+  display:grid;
+  grid-template-columns:300px 1fr;
+  position:relative;
+}
+
+/* Kolom kiri: Polaroid + Washi Tape */
+.left-panel{
+  position:relative;
+  padding:32px 26px 28px;
+  background:linear-gradient(160deg,#FFE2EC 0%,#FFD0E2 100%);
+  border-right:4px dashed var(--berry);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+.left-panel::before,
+.left-panel::after{
+  content:"";
+  position:absolute;
+  right:-15px;
+  width:26px;height:26px;
+  border-radius:50%;
+  background:#FFEAF2;
+  border:4px solid var(--berry);
+  z-index:2;
+}
+.left-panel::before{top:-15px}
+.left-panel::after{bottom:-15px}
+
+.polaroid{
+  position:relative;
+  width:225px;
+  background:var(--white);
+  border:4px solid var(--berry);
+  border-radius:20px;
+  padding:12px 12px 16px;
+  box-shadow:6px 6px 0 var(--pink);
+  transform:rotate(-2deg);
+  transition:transform .25s;
+}
+.polaroid:hover{transform:rotate(1deg) scale(1.02)}
+.tape{
+  position:absolute;
+  top:-13px;
+  left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  width:84px;height:22px;
+  background:rgba(255,123,172,.78);
+  border:2.5px solid var(--berry);
+  border-radius:6px;
+}
+
+.photo{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  border:3.5px solid var(--berry);
+  border-radius:14px;
+  background:radial-gradient(circle at 50% 35%,#FFF5F8 0%,#FFD6E5 75%,#FFB8D2 100%);
+  overflow:hidden;
+  display:grid;
+  place-items:end center;
+}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo.has-img img{display:block}
+.photo.has-img svg{display:none}
+.photo svg{width:155px;height:auto;margin-bottom:4px}
+
+.polaroid-cap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:10px;
+  font:700 13px Fredoka,sans-serif;
+  color:var(--pink-deep);
+}
+.stamp{
+  padding:5px 14px;
+  border-radius:999px;
+  background:var(--white);
+  border:3px solid var(--berry);
+  font:700 13px Fredoka,sans-serif;
+  letter-spacing:.5px;
+}
+
+/* Kolom kanan: Editorial Info + Tombol */
+.right-panel{
+  padding:28px 32px 26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  background:var(--cream);
+}
+.kicker{
+  display:inline-block;
+  font:700 12px Fredoka,sans-serif;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--pink-deep);
+  background:var(--pink-pale);
+  border:2.5px solid var(--berry);
+  border-radius:999px;
+  padding:3px 12px;
+}
+h1{
+  font:700 clamp(32px,4.5vw,44px)/1.05 Fredoka,sans-serif;
+  margin:10px 0 8px;
+}
+h1 span{
+  color:var(--pink-deep);
+  background:linear-gradient(transparent 62%,var(--pink-soft) 62%);
+  padding:0 4px;
+}
+.role-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:6px;
+}
+.badge{
+  padding:4px 13px;
+  border-radius:10px;
+  border:2.5px solid var(--berry);
+  font:700 14px Fredoka,sans-serif;
+  background:var(--pink-mid);
+}
+.badge.osis{background:var(--pink-soft)}
+.badge.soft{background:var(--white)}
+
+.info-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border:3.5px solid var(--berry);
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--white);
+}
+.info-list li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 16px;
+  border-bottom:2.5px solid var(--pink-soft);
+}
+.info-list li:last-child{border-bottom:0}
+.info-list li:nth-child(even){background:var(--pink-pale)}
+.info-list b{
+  font:700 13px Fredoka,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--pink-deep);
+}
+.info-list span{
+  font:700 16px Fredoka,sans-serif;
+  text-align:right;
+}
+
+.action-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.barcode{
+  display:flex;
+  align-items:flex-end;
+  gap:3px;
+  height:38px;
+  padding:6px 10px;
+  background:var(--white);
+  border:2.5px solid var(--berry);
+  border-radius:12px;
+}
+.barcode span{
+  display:block;
+  height:100%;
+  background:var(--berry);
+  border-radius:2px;
+}
+.go{
+  flex:1;
+  min-width:210px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 24px;
+  border-radius:18px;
+  background:var(--pink);
+  border:4px solid var(--berry);
+  color:#fff;
+  text-shadow:0 1.5px 0 var(--berry);
+  text-decoration:none;
+  font:700 19px Fredoka,sans-serif;
+  box-shadow:0 6px 0 var(--berry);
+  transition:.15s;
+}
+.go:hover,.go:focus-visible{
+  background:var(--pink-deep);
+  transform:translateY(3px);
+  box-shadow:0 3px 0 var(--berry);
+}
+.go:active{transform:translateY(6px);box-shadow:0 0 0 var(--berry)}
+
+.hint{
+  position:relative;
+  z-index:1;
+  margin:0;
+  padding:6px 16px;
+  background:rgba(255,246,249,.88);
+  border:2.5px solid var(--berry);
+  border-radius:999px;
+  font-size:14px;
+}
+
+@media(max-width:740px){
+  .pass-body{grid-template-columns:1fr}
+  .left-panel{
+    border-right:0;
+    border-bottom:4px dashed var(--berry);
+    padding:30px 20px 26px;
+  }
+  .left-panel::before,
+  .left-panel::after{
+    top:auto;
+    bottom:-15px;
+  }
+  .left-panel::before{left:-15px;right:auto}
+  .left-panel::after{right:-15px}
+  .right-panel{padding:26px 20px 24px}
+  .barcode{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="sparkles" aria-hidden="true"></div>
+
+<main class="pass">
+  <header class="pass-bar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand">looply pass</div>
+    <span class="status-pill">AKTIF</span>
+  </header>
+
+  <div class="pass-body">
+    <aside class="left-panel">
+      <div class="polaroid">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="photo" id="photo">
+          <!-- Simpan gambar Loopy sebagai foto.jpg di folder yang sama -->
+          <img id="foto" src="foto.jpg" alt="Foto Tito Romadhoni">
+          <svg role="img" aria-label="Maskot Loopy pink" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="27" cy="44" r="13" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+            <circle cx="27" cy="44" r="5.5" fill="#FFD6E5"/>
+            <circle cx="93" cy="44" r="13" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+            <circle cx="93" cy="44" r="5.5" fill="#FFD6E5"/>
+            <path d="M56 34 Q51 16 61 17 Q68 18 63 34" fill="#FF8FB5" stroke="#5A223B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+            <ellipse cx="60" cy="85" rx="21" ry="14" fill="#FFF2F6"/>
+            <circle cx="43" cy="66" r="5" fill="#5A223B"/>
+            <circle cx="77" cy="66" r="5" fill="#5A223B"/>
+            <circle cx="44.8" cy="64.2" r="1.8" fill="#fff"/>
+            <circle cx="78.8" cy="64.2" r="1.8" fill="#fff"/>
+            <ellipse cx="31" cy="77" rx="8" ry="5" fill="#FF5E99" opacity=".55"/>
+            <ellipse cx="89" cy="77" rx="8" ry="5" fill="#FF5E99" opacity=".55"/>
+            <ellipse cx="60" cy="74" rx="5.5" ry="4" fill="#D93870"/>
+            <rect x="56.5" y="83" width="7" height="7" rx="2" fill="#fff" stroke="#5A223B" stroke-width="2.5"/>
+            <path d="M51 80 Q60 88 69 80" fill="none" stroke="#5A223B" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="polaroid-cap">
+          <span>♥ LOOPLY</span>
+          <span>#ID-001</span>
+        </div>
+      </div>
+      <div class="stamp">OSIS · SMK 7 BATAM</div>
+    </aside>
+
+    <section class="right-panel">
+      <div>
+        <span class="kicker">Digital Identity Profile</span>
+        <h1>Tito <span>Romadhoni</span></h1>
+        <div class="role-row">
+          <span class="badge">★ Siswa Kreatif</span>
+          <span class="badge osis">Pengurus OSIS</span>
+          <span class="badge soft">10 DKV 2</span>
+        </div>
+      </div>
+
+      <ul class="info-list">
+        <li><b>ID Kartu</b><span>ID-001</span></li>
+        <!-- Ganti tahun lahir dan umur sesuai data aslimu -->
+        <li><b>Tahun Lahir</b><span id="tahun-lahir">2010</span></li>
+        <li><b>Umur</b><span id="umur">16 Tahun</span></li>
+        <li><b>Kelas</b><span>10 DKV 2</span></li>
+        <li><b>Jurusan</b><span>Desain Komunikasi Visual</span></li>
+        <li><b>Organisasi</b><span>OSIS SMK 7 Batam</span></li>
+        <li><b>Sekolah</b><span>SMK 7 Batam</span></li>
+      </ul>
+
+      <div class="action-bar">
+        <div class="barcode" aria-hidden="true">
+          <span style="width:4px"></span><span style="width:2px"></span><span style="width:5px"></span>
+          <span style="width:2px"></span><span style="width:3px"></span><span style="width:6px"></span>
+          <span style="width:2px"></span><span style="width:4px"></span><span style="width:2px"></span>
+          <span style="width:5px"></span><span style="width:3px"></span>
+        </div>
+        <a class="go" href="./profile.html">Buka Profil Lengkap <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<p class="hint">Klik tombol di kartu untuk masuk ke halaman profil lengkap.</p>
+
+<script>
+const box=document.getElementById("sparkles");
+const glyphs=["♥","✦","✿","♥"];
+for(let i=0;i<20;i++){
+  const s=document.createElement("span");
+  s.className="spark";
+  s.textContent=glyphs[i%glyphs.length];
+  s.style.fontSize=(13+Math.random()*18)+"px";
+  s.style.left=Math.random()*100+"%";
+  s.style.color=i%2?"#FF7BAC":"#E84A8A";
+  s.style.animationDuration=(11+Math.random()*13)+"s";
+  s.style.animationDelay=Math.random()*10+"s";
+  box.appendChild(s);
+}
+
+const photo=document.getElementById("photo"),foto=document.getElementById("foto");
+const showImg=()=>photo.classList.add("has-img"),hideImg=()=>photo.classList.remove("has-img");
+foto.addEventListener("load",showImg);foto.addEventListener("error",hideImg);
+if(foto.complete&&foto.naturalWidth)showImg();
+</script>
+</body>
+</html>

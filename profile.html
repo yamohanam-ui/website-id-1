@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FF7BAC">
+<title>Profil | Tito Romadhoni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{
+  --cream:#FFF6F9;
+  --white:#FFFFFF;
+  --pink:#FF7BAC;
+  --pink-deep:#E84A8A;
+  --pink-mid:#FFA3C4;
+  --pink-soft:#FFD6E5;
+  --pink-pale:#FFEAF2;
+  --blush:#FFC2D8;
+  --berry:#5A223B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--berry);
+  background-color:#FFF3F7;
+  background-image:
+    linear-gradient(to right, rgba(255,155,193,.22) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255,155,193,.22) 1.5px, transparent 1.5px);
+  background-size:32px 32px;
+  font-family:Nunito,Arial,sans-serif;
+  font-size:17px;
+  font-weight:600;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:inherit}
+p{margin:8px 0}
+
+/* Tata Letak: Sidebar Sticky Kiri + Bento Magazine Kanan */
+.layout{
+  width:min(1180px,100%);
+  margin:0 auto;
+  padding:28px 22px 60px;
+  display:grid;
+  grid-template-columns:305px 1fr;
+  gap:28px;
+  align-items:start;
+}
+
+/* SIDEBAR KIRI */
+.sidebar{
+  position:sticky;
+  top:24px;
+  background:var(--white);
+  border:4px solid var(--berry);
+  border-radius:30px;
+  box-shadow:8px 8px 0 var(--pink-deep);
+  overflow:hidden;
+}
+.side-top{
+  padding:14px 18px 46px;
+  background:linear-gradient(135deg,var(--pink) 0%,var(--pink-mid) 100%);
+  border-bottom:4px solid var(--berry);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff;
+  font:700 14px Fredoka,sans-serif;
+  letter-spacing:.8px;
+}
+.side-top span{text-shadow:0 1.5px 0 var(--berry)}
+.side-top em{
+  font-style:normal;
+  background:var(--cream);
+  color:var(--berry);
+  border:2.5px solid var(--berry);
+  border-radius:999px;
+  padding:2px 10px;
+  font-size:12px;
+}
+
+.side-body{
+  padding:0 22px 22px;
+  text-align:center;
+}
+
+.photo{
+  position:relative;
+  margin:-42px auto 14px;
+  width:154px;
+}
+.photo label{
+  display:block;
+  position:relative;
+  width:154px;height:154px;
+  border-radius:28px;
+  border:4px solid var(--berry);
+  background:radial-gradient(circle at 50% 35%,#FFF5F8 0%,#FFD6E5 75%,#FFB8D2 100%);
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 6px 0 var(--blush);
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.photo.has-img img{display:block}
+.photo.has-img .ph{display:none}
+.ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:8px;
+}
+.ph svg{width:116px;height:auto}
+.photo-pill{
+  display:inline-block;
+  margin-top:8px;
+  padding:3px 12px;
+  border-radius:999px;
+  background:var(--pink-pale);
+  border:2.5px solid var(--berry);
+  font:700 12px Fredoka,sans-serif;
+  color:var(--pink-deep);
+  cursor:pointer;
+}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+
+.side-name{
+  font:700 26px/1.1 Fredoka,sans-serif;
+  margin:4px 0 4px;
+}
+.side-name span{color:var(--pink-deep)}
+.side-sub{
+  margin:0 0 10px;
+  font-size:14px;
+  opacity:.82;
+}
+.side-meta{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.side-role{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  background:var(--pink-soft);
+  border:2.5px solid var(--berry);
+  font:700 12.5px Fredoka,sans-serif;
+}
+.side-role.age{background:var(--pink-pale);color:var(--pink-deep)}
+
+/* Navigasi vertikal sidebar */
+.side-nav{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  text-align:left;
+}
+.side-nav a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 16px;
+  border-radius:16px;
+  border:3px solid var(--berry);
+  background:var(--cream);
+  text-decoration:none;
+  font:700 16px Fredoka,sans-serif;
+  transition:.16s;
+}
+.side-nav a:hover,.side-nav a:focus-visible{
+  background:var(--pink);
+  color:#fff;
+  transform:translateX(4px);
+}
+.side-nav a.back{
+  margin-top:6px;
+  background:var(--pink-soft);
+}
+.side-nav a.back:hover{background:var(--pink-deep);color:#fff}
+
+.side-foot{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:2.5px dashed var(--blush);
+  font-size:13px;
+  opacity:.8;
+}
+
+/* KANVAS KONTEN KANAN */
+.canvas{
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  min-width:0;
+}
+
+/* 1. HERO BANNER HORIZONTAL */
+.hero-card{
+  display:grid;
+  grid-template-columns:1.45fr .85fr;
+  gap:22px;
+  align-items:center;
+  padding:32px;
+  background:linear-gradient(135deg,#FFFFFF 0%,#FFEAF2 65%,#FFD6E5 100%);
+  border:4px solid var(--berry);
+  border-radius:30px;
+  box-shadow:8px 8px 0 var(--pink);
+}
+.eyebrow{
+  display:inline-block;
+  padding:4px 13px;
+  border-radius:999px;
+  background:var(--pink);
+  color:#fff;
+  border:2.5px solid var(--berry);
+  font:700 12px Fredoka,sans-serif;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.hero-card h1{
+  font:700 clamp(32px,4.8vw,50px)/1.03 Fredoka,sans-serif;
+  margin:12px 0 10px;
+}
+.hero-card h1 span{
+  color:var(--pink-deep);
+  background:linear-gradient(transparent 62%,var(--blush) 62%);
+  padding:0 4px;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:14px 0 20px;
+}
+.chips span{
+  padding:5px 14px;
+  border-radius:12px;
+  border:2.5px solid var(--berry);
+  font:700 14px Fredoka,sans-serif;
+  background:var(--white);
+}
+.chips span:nth-child(2){background:var(--pink-soft)}
+.chips span:nth-child(3){background:var(--blush)}
+
+.cta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 24px;
+  border-radius:16px;
+  border:3.5px solid var(--berry);
+  background:var(--pink);
+  color:#fff;
+  text-shadow:0 1.5px 0 var(--berry);
+  text-decoration:none;
+  font:700 17px Fredoka,sans-serif;
+  box-shadow:0 5px 0 var(--berry);
+  transition:.15s;
+}
+.cta:hover,.cta:focus-visible{
+  background:var(--pink-deep);
+  transform:translateY(3px);
+  box-shadow:0 2px 0 var(--berry);
+}
+
+.hero-emblem{
+  padding:20px 18px;
+  background:var(--white);
+  border:3.5px dashed var(--pink-deep);
+  border-radius:24px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.hero-emblem svg{width:92px;height:auto}
+.hero-emblem strong{
+  font:700 18px Fredoka,sans-serif;
+  color:var(--pink-deep);
+}
+.hero-emblem small{
+  font:700 12px Fredoka,sans-serif;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--pink-pale);
+  border:2px solid var(--berry);
+}
+
+.sec-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.sec-head h2{
+  font:700 clamp(26px,3.6vw,34px)/1.1 Fredoka,sans-serif;
+  margin:0;
+}
+.sec-head h2 mark{
+  background:linear-gradient(transparent 58%,var(--blush) 58%);
+  color:inherit;
+  padding:0 4px;
+}
+.sec-pill{
+  padding:4px 13px;
+  border-radius:999px;
+  border:2.5px solid var(--berry);
+  background:var(--pink-soft);
+  font:700 12px Fredoka,sans-serif;
+  letter-spacing:1px;
+}
+
+/* 2. TENTANG SAYA — BENTO ASIMETRIS */
+.bento-about{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+.note-card{
+  background:var(--white);
+  border:4px solid var(--berry);
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:6px 6px 0 var(--pink-mid);
+}
+.note-tab{
+  padding:10px 20px;
+  background:var(--pink-soft);
+  border-bottom:3.5px solid var(--berry);
+  font:700 15px Fredoka,sans-serif;
+  display:flex;
+  justify-content:space-between;
+}
+.note-body{padding:18px 22px 22px}
+
+/* Kartu ringkas Tahun Lahir & Umur di bawah cerita */
+.age-strip{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.age-box{
+  padding:12px 14px;
+  border:3px solid var(--berry);
+  border-radius:18px;
+  background:var(--pink-pale);
+  text-align:center;
+}
+.age-box:nth-child(2){background:var(--pink-soft)}
+.age-box b{
+  display:block;
+  font:700 11px Fredoka,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--pink-deep);
+}
+.age-box span{
+  font:700 22px Fredoka,sans-serif;
+  color:var(--berry);
+}
+
+.bio-stack{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.bio-stack li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 16px;
+  border:3.5px solid var(--berry);
+  border-radius:18px;
+  background:var(--white);
+  box-shadow:4px 4px 0 var(--pink-deep);
+}
+.bio-stack li:nth-child(odd){background:var(--pink-pale)}
+.bio-stack li:nth-child(3n){background:var(--pink-soft)}
+.bio-stack b{
+  font:700 12px Fredoka,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--pink-deep);
+}
+.bio-stack span{
+  font:700 15.5px Fredoka,sans-serif;
+  text-align:right;
+}
+
+/* 3. PENGALAMAN OSIS — FEATURED CARD + DUAL BENTO */
+.osis-featured{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  background:var(--white);
+  border:4px solid var(--berry);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:7px 7px 0 var(--pink-deep);
+  margin-bottom:20px;
+  transition:transform .2s;
+}
+.osis-featured:hover{transform:translateY(-4px)}
+.osis-emblem{
+  min-height:190px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-align:center;
+  background:repeating-linear-gradient(-45deg, #FFD6E5 0 14px, #FFEAF2 14px 28px);
+  border-right:4px solid var(--berry);
+}
+.osis-emblem .emblem-circle{
+  width:92px;height:92px;
+  border-radius:50%;
+  background:var(--pink);
+  border:4px solid var(--berry);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font:700 28px Fredoka,sans-serif;
+  letter-spacing:1px;
+  text-shadow:0 2px 0 var(--berry);
+  box-shadow:0 5px 0 var(--berry);
+}
+.osis-emblem small{
+  margin-top:6px;
+  padding:3px 12px;
+  border-radius:999px;
+  background:var(--white);
+  border:2.5px solid var(--berry);
+  font:700 12px Fredoka,sans-serif;
+}
+.osis-body{
+  padding:22px 26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.cat-tag{
+  width:fit-content;
+  padding:3px 11px;
+  border-radius:999px;
+  background:var(--pink-soft);
+  border:2.5px solid var(--berry);
+  font:700 12px Fredoka,sans-serif;
+  letter-spacing:1px;
+  color:var(--pink-deep);
+}
+.osis-body h3{
+  font:700 26px Fredoka,sans-serif;
+  margin:10px 0 6px;
+}
+
+.osis-duo{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.sub-card{
+  background:var(--white);
+  border:4px solid var(--berry);
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:6px 6px 0 var(--pink-mid);
+  transition:transform .2s;
+}
+.sub-card:hover{transform:translateY(-4px)}
+.sub-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 18px;
+  background:var(--pink-pale);
+  border-bottom:3.5px solid var(--berry);
+  font:700 13px Fredoka,sans-serif;
+  color:var(--pink-deep);
+}
+.sub-card:nth-child(2) .sub-bar{background:var(--blush);color:var(--berry)}
+.sub-body{padding:18px 20px 20px}
+
+.osis-meta{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.osis-meta li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:9px 14px;
+  border-radius:14px;
+  border:2.5px solid var(--berry);
+  background:var(--cream);
+}
+.osis-meta b{
+  font:700 12px Fredoka,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:var(--pink-deep);
+}
+.osis-meta span{
+  font:700 15px Fredoka,sans-serif;
+  text-align:right;
+}
+
+.osis-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.osis-list li{
+  position:relative;
+  padding:10px 14px 10px 36px;
+  border-radius:14px;
+  border:2.5px solid var(--berry);
+  background:var(--pink-pale);
+  font-size:15.5px;
+  line-height:1.45;
+}
+.osis-list li::before{
+  content:"♥";
+  position:absolute;
+  left:13px;
+  top:10px;
+  color:var(--pink-deep);
+  font-size:15px;
+}
+.osis-list li:nth-child(2){background:var(--cream)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr;padding:20px 16px 48px}
+  .sidebar{position:static}
+  .side-nav{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .side-nav a{flex:1 1 130px;justify-content:center;gap:6px;padding:9px 12px;font-size:15px}
+  .side-nav a.back{margin-top:0}
+  .hero-card,.bento-about,.osis-featured,.osis-duo{grid-template-columns:1fr}
+  .osis-emblem{border-right:0;border-bottom:4px solid var(--berry);min-height:150px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR STICKY KIRI -->
+  <aside class="sidebar">
+    <div class="side-top">
+      <span>♥ LOOPLY STUDIO</span>
+      <em>ID-001</em>
+    </div>
+
+    <div class="side-body">
+      <figure class="photo" id="photo">
+        <label for="foto-input" title="Klik untuk memilih foto">
+          <!-- Taruh gambar Loopy bernama foto.jpg di folder yang sama, atau klik kotak ini untuk pratinjau -->
+          <img id="foto" src="foto.jpg" alt="Foto Tito Romadhoni">
+          <div class="ph">
+            <svg role="img" aria-label="Maskot Loopy pink" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="27" cy="44" r="13" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+              <circle cx="27" cy="44" r="5.5" fill="#FFD6E5"/>
+              <circle cx="93" cy="44" r="13" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+              <circle cx="93" cy="44" r="5.5" fill="#FFD6E5"/>
+              <path d="M56 34 Q51 16 61 17 Q68 18 63 34" fill="#FF8FB5" stroke="#5A223B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+              <ellipse cx="60" cy="85" rx="21" ry="14" fill="#FFF2F6"/>
+              <circle cx="43" cy="66" r="5" fill="#5A223B"/>
+              <circle cx="77" cy="66" r="5" fill="#5A223B"/>
+              <circle cx="44.8" cy="64.2" r="1.8" fill="#fff"/>
+              <circle cx="78.8" cy="64.2" r="1.8" fill="#fff"/>
+              <ellipse cx="31" cy="77" rx="8" ry="5" fill="#FF5E99" opacity=".55"/>
+              <ellipse cx="89" cy="77" rx="8" ry="5" fill="#FF5E99" opacity=".55"/>
+              <ellipse cx="60" cy="74" rx="5.5" ry="4" fill="#D93870"/>
+              <rect x="56.5" y="83" width="7" height="7" rx="2" fill="#fff" stroke="#5A223B" stroke-width="2.5"/>
+              <path d="M51 80 Q60 88 69 80" fill="none" stroke="#5A223B" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </label>
+        <input type="file" id="foto-input" accept="image/*">
+        <label for="foto-input" class="photo-pill">Ganti Foto</label>
+      </figure>
+
+      <div class="side-name">Tito <span>Romadhoni</span></div>
+      <p class="side-sub">10 DKV 2 · SMK 7 Batam</p>
+      <div class="side-meta">
+        <span class="side-role">★ Pengurus OSIS</span>
+        <span class="side-role age">16 Tahun</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Menu utama">
+        <a href="#tentang"><span>Tentang Saya</span><span>→</span></a>
+        <a href="#osis"><span>Pengalaman OSIS</span><span>→</span></a>
+        <a class="back" href="./index.html"><span>← Kartu ID</span><span>♥</span></a>
+      </nav>
+
+      <div class="side-foot">&copy; 2026 Tito Romadhoni</div>
+    </div>
+  </aside>
+
+  <!-- KANVAS UTAMA KANAN -->
+  <main class="canvas">
+    <!-- HERO BANNER -->
+    <section class="hero-card" id="hero">
+      <div>
+        <span class="eyebrow">Halo! Selamat Datang</span>
+        <h1>Profil <span>Tito Romadhoni</span></h1>
+        <p>Siswa jurusan Desain Komunikasi Visual (DKV) di SMK 7 Batam yang aktif di organisasi OSIS dan suka mengeksplorasi visual penuh warna serta desain kreatif.</p>
+        <div class="chips">
+          <span>Desain</span>
+          <span>Ilustrasi</span>
+          <span>Pengurus OSIS</span>
+        </div>
+        <a class="cta" href="#osis">Lihat Pengalaman OSIS <span aria-hidden="true">&darr;</span></a>
+      </div>
+
+      <div class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="27" cy="44" r="13" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+          <circle cx="27" cy="44" r="5.5" fill="#FFD6E5"/>
+          <circle cx="93" cy="44" r="13" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+          <circle cx="93" cy="44" r="5.5" fill="#FFD6E5"/>
+          <path d="M56 34 Q51 16 61 17 Q68 18 63 34" fill="#FF8FB5" stroke="#5A223B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF8FB5" stroke="#5A223B" stroke-width="4"/>
+          <ellipse cx="60" cy="85" rx="21" ry="14" fill="#FFF2F6"/>
+          <circle cx="43" cy="66" r="5" fill="#5A223B"/>
+          <circle cx="77" cy="66" r="5" fill="#5A223B"/>
+          <circle cx="44.8" cy="64.2" r="1.8" fill="#fff"/>
+          <circle cx="78.8" cy="64.2" r="1.8" fill="#fff"/>
+          <ellipse cx="31" cy="77" rx="8" ry="5" fill="#FF5E99" opacity=".55"/>
+          <ellipse cx="89" cy="77" rx="8" ry="5" fill="#FF5E99" opacity=".55"/>
+          <ellipse cx="60" cy="74" rx="5.5" ry="4" fill="#D93870"/>
+          <rect x="56.5" y="83" width="7" height="7" rx="2" fill="#fff" stroke="#5A223B" stroke-width="2.5"/>
+          <path d="M51 80 Q60 88 69 80" fill="none" stroke="#5A223B" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <strong>Loopy Edition</strong>
+        <small>OSIS · 10 DKV 2</small>
+      </div>
+    </section>
+
+    <!-- TENTANG SAYA -->
+    <section id="tentang" class="reveal">
+      <div class="sec-head">
+        <h2>Tentang <mark>Saya</mark></h2>
+        <span class="sec-pill">BIODATA</span>
+      </div>
+      <div class="bento-about">
+        <div class="note-card">
+          <div class="note-tab">
+            <span>♥ Cerita Singkat</span>
+            <span>DKV</span>
+          </div>
+          <div class="note-body">
+            <p>Halo! Saya Tito Romadhoni, siswa jurusan Desain Komunikasi Visual (DKV) di SMK 7 Batam. Selain belajar desain dan ilustrasi, saya juga aktif berorganisasi di OSIS untuk melatih kerja sama dan kreativitas.</p>
+            <p>Ganti paragraf ini dengan ceritamu sendiri: hobi, cita-cita, atau hal yang ingin kamu pelajari.</p>
+            <!-- Ganti tahun lahir dan umur sesuai data aslimu -->
+            <div class="age-strip">
+              <div class="age-box">
+                <b>Tahun Lahir</b>
+                <span>2010</span>
+              </div>
+              <div class="age-box">
+                <b>Umur</b>
+                <span>16 Tahun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="bio-stack">
+          <li><b>Nama</b><span>Tito Romadhoni</span></li>
+          <li><b>Tahun Lahir</b><span>2010</span></li>
+          <li><b>Umur</b><span>16 Tahun</span></li>
+          <li><b>Sekolah</b><span>SMK 7 Batam</span></li>
+          <li><b>Jurusan</b><span>Desain Komunikasi Visual</span></li>
+          <li><b>Kelas</b><span>10 DKV 2</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN OSIS -->
+    <section id="osis" class="reveal">
+      <div class="sec-head">
+        <h2>Pengalaman <mark>OSIS</mark></h2>
+        <span class="sec-pill">ORGANISASI</span>
+      </div>
+
+      <article class="osis-featured">
+        <div class="osis-emblem">
+          <div class="emblem-circle">OSIS</div>
+          <small>SMK 7 BATAM</small>
+        </div>
+        <div class="osis-body">
+          <span class="cat-tag">PENGURUS OSIS · AKTIF</span>
+          <h3>OSIS SMK 7 Batam</h3>
+          <p>Aktif sebagai pengurus OSIS dalam membantu pelaksanaan kegiatan kesiswaan, acara sekolah, dan publikasi kreatif di lingkungan SMK 7 Batam. Ganti deskripsi ini sesuai peran dan pengalaman aslimu di OSIS.</p>
+        </div>
+      </article>
+
+      <div class="osis-duo">
+        <article class="sub-card">
+          <div class="sub-bar">
+            <span>DETAIL KEANGGOTAAN</span>
+            <span>★ OSIS</span>
+          </div>
+          <div class="sub-body">
+            <!-- Ganti jabatan, seksi bidang, dan periode sesuai posisi OSIS kamu -->
+            <ul class="osis-meta">
+              <li><b>Jabatan</b><span>Anggota / Sekbid</span></li>
+              <li><b>Seksi Bidang</b><span>Kreatif &amp; Dokumentasi</span></li>
+              <li><b>Periode</b><span>2025 / 2026</span></li>
+              <li><b>Status</b><span>Aktif</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-bar">
+            <span>KEGIATAN &amp; KONTRIBUSI</span>
+            <span>♥ AKTIF</span>
+          </div>
+          <div class="sub-body">
+            <!-- Ganti daftar kegiatan di bawah sesuai kegiatan OSIS yang pernah diikuti -->
+            <ul class="osis-list">
+              <li>Berpartisipasi dalam kepanitiaan acara dan peringatan hari besar sekolah.</li>
+              <li>Membantu dokumentasi serta pembuatan desain publikasi kegiatan OSIS.</li>
+              <li>Mendukung program kerja kesiswaan dan kolaborasi antar-organisasi di SMK 7 Batam.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// Foto: tampil jika foto.jpg ada, kalau tidak tampil maskot Loopy
+const photo = document.getElementById('photo');
+const img = document.getElementById('foto');
+const input = document.getElementById('foto-input');
+const show = () => photo.classList.add('has-img');
+const hide = () => photo.classList.remove('has-img');
+img.addEventListener('load', show);
+img.addEventListener('error', hide);
+if (img.complete && img.naturalWidth) show();
+
+// Pratinjau foto pilihan sementara
+input.addEventListener('change', () => {
+  const f = input.files && input.files[0];
+  if (f) img.src = URL.createObjectURL(f);
+});
+
+// Animasi muncul saat scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
